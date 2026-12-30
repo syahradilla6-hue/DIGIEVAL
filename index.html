@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b73">
+  <title>DIGIEVAL — Evaluasi Digital</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="DIGIEVAL Beranda"><span class="brand-mark">D</span><span>DIGIEVAL<small>DIGITAL EVALUATION PLATFORM</small></span></a>
+  <nav><button class="nav-btn active" data-view="student">Siswa</button><button class="nav-btn" data-view="teacher">Guru</button></nav>
+</header>
+<main>
+<section id="studentView" class="view">
+  <div class="hero">
+    <div class="hero-copy"><span class="eyebrow">INFORMATIKA • KELAS VII SMP</span><h1>Jadilah pengguna digital yang <em>cerdas dan bertanggung jawab.</em></h1><p>Uji pemahamanmu tentang keamanan dan etika digital melalui evaluasi interaktif.</p><div class="hero-pills"><span>10 Pilihan Ganda</span><span>5 Esai</span><span>Nilai Maksimal 100</span></div></div>
+    <div class="hero-art" aria-hidden="true"><div class="orb">🔐</div><div class="float-card fc1">🛡️ <b>Keamanan</b></div><div class="float-card fc2">💬 <b>Etika Digital</b></div><div class="float-card fc3">🌐 <b>Bijak Online</b></div></div>
+  </div>
+  <section class="panel intro-panel" id="introPanel">
+    <div class="section-heading"><div><span class="eyebrow blue">MULAI DARI SINI</span><h2>Identitas peserta</h2><p>Isi data dengan benar sebelum memulai evaluasi.</p></div><span class="step-badge">01 / 02</span></div>
+    <form id="identityForm">
+      <div class="form-grid"><label>Nama lengkap<input id="studentName" required maxlength="80" placeholder="Masukkan nama lengkap"></label><label>NIS<input id="studentNis" required maxlength="30" placeholder="Masukkan NIS"></label><label class="full">Kelas<select id="studentClass" required><option value="">Pilih kelas</option><option>VII A</option><option>VII B</option><option>VII C</option><option>VII D</option><option>Lainnya</option></select></label></div>
+      <div class="notice">Pastikan nama dan NIS benar. Jawaban esai akan diperiksa oleh guru.</div>
+      <button class="primary-btn" type="submit">Mulai Evaluasi <span>→</span></button>
+    </form>
+  </section>
+  <section class="panel quiz-panel hidden" id="quizPanel">
+    <div class="quiz-top"><div><span class="eyebrow blue">EVALUASI BERLANGSUNG</span><h2 id="quizHeading">Kerjakan dengan teliti</h2></div><div class="progress-count" id="progressCount">0 / 15</div></div>
+    <div class="progress-track"><div id="progressBar"></div></div>
+    <div id="questionArea"></div>
+    <div class="quiz-actions"><button class="secondary-btn" id="prevBtn" type="button">← Sebelumnya</button><button class="primary-btn" id="nextBtn" type="button">Berikutnya →</button></div>
+    <div class="submit-wrap"><button class="submit-btn" id="submitBtn" type="button">Kirim Jawaban</button><small>Pastikan semua jawaban sudah terisi sebelum mengirim.</small></div>
+  </section>
+  <section class="panel result-panel hidden" id="resultPanel"><div class="result-icon">✓</div><span class="eyebrow blue">JAWABAN TEREKAM</span><h2>Evaluasi selesai!</h2><p id="resultText">Jawabanmu sudah dikirim untuk diperiksa.</p><div class="result-grid"><div><b id="mcScore">—</b><span>Nilai pilihan ganda</span></div><div><b>Menunggu</b><span>Nilai esai dari guru</span></div></div><button class="secondary-btn" onclick="location.reload()">Kembali ke awal</button></section>
+</section>
+<section id="teacherView" class="view hidden">
+  <div class="teacher-hero"><span class="eyebrow">AREA PENGELOLA</span><h1>Dashboard <em>Guru</em></h1><p>Pantau hasil evaluasi dan periksa jawaban esai peserta.</p></div>
+  <section class="panel" id="teacherLogin"><h2>Masuk sebagai guru</h2><p>Gunakan PIN guru yang dikonfigurasi di Google Apps Script.</p><form id="teacherForm"><label>PIN Guru<input id="teacherPin" type="password" required autocomplete="current-password" placeholder="Masukkan PIN"></label><button class="primary-btn" type="submit">Buka Dashboard →</button></form><p class="small muted" id="teacherMessage"></p></section>
+  <section class="hidden" id="dashboard"><div class="stats-grid"><div class="stat-card"><span>Peserta</span><b id="statParticipants">0</b></div><div class="stat-card"><span>Rata-rata nilai PG</span><b id="statAverage">—</b></div><div class="stat-card"><span>Esai menunggu</span><b id="statPending">0</b></div></div><div class="panel"><div class="section-heading"><div><h2>Daftar peserta</h2><p>Pilih peserta untuk memeriksa jawaban esai.</p></div><button class="secondary-btn" id="refreshBtn">↻ Muat ulang</button></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>NIS</th><th>Kelas</th><th>Nilai PG</th><th>Status esai</th><th>Aksi</th></tr></thead><tbody id="studentRows"></tbody></table></div></div><div class="panel hidden" id="essayReview"><div class="section-heading"><div><span class="eyebrow blue">PEMERIKSAAN ESAI</span><h2 id="reviewName">Peserta</h2></div><button class="secondary-btn" id="closeReview">Tutup</button></div><div id="essayList"></div><label>Catatan guru (opsional)<textarea id="teacherNote" rows="3" placeholder="Catatan untuk peserta"></textarea></label><button class="primary-btn" id="saveEssayScores">Simpan nilai esai</button><p class="small muted" id="reviewMessage"></p></div></section>
+</section>
+</main>
+<footer><b>DIGIEVAL</b><span>Evaluasi pembelajaran Informatika • Keamanan dan Etika Digital</span></footer>
+</body></html>
